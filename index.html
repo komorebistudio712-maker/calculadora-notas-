@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Notas Universitarias</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Merriweather:wght@400;700&family=Pacifico&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ESPACIO PARA ANUNCIO SUPERIOR -->
+  <div class="ad-space">
+    📢 Espacio para Anuncio Superior (728x90)
+  </div>
+
+  <main class="container">
+    <h1>🎓 Calculadora de Notas</h1>
+    <p class="subtitle">Calcula tu promedio ponderado y descubre cuánto necesitas para aprobar.</p>
+
+    <div class="personalizar-bar">
+      <!-- Botón y lista de Fuentes -->
+      <div class="dropdown">
+        <button type="button" class="btn-sec" onclick="toggleMenu('menuFuentes')">🔤 Fuentes</button>
+        <ul id="menuFuentes" class="lista-opciones oculto">
+          <li><button type="button" class="opt-sans" onclick="cambiarFuente('sans')">Moderna (Sans)</button></li>
+          <li><button type="button" class="opt-serif" onclick="cambiarFuente('serif')">Clásica (Serif)</button></li>
+          <li><button type="button" class="opt-mono" onclick="cambiarFuente('mono')">Código (Mono)</button></li>
+          <li><button type="button" class="opt-redondeada" onclick="cambiarFuente('redondeada')">Amigable (Rounded)</button></li>
+          <li><button type="button" class="opt-elegante" onclick="cambiarFuente('elegante')">Elegante</button></li>
+        </ul>
+      </div>
+
+      <!-- Botón y lista de Fondos -->
+      <div class="dropdown">
+        <button type="button" class="btn-sec" onclick="toggleMenu('menuFondos')">🖼️ Fondos</button>
+        <ul id="menuFondos" class="lista-opciones oculto">
+          <li><button type="button" onclick="cambiarFondo('suave')">Bruma Azul</button></li>
+          <li><button type="button" onclick="cambiarFondo('noche')">Noche Neón</button></li>
+          <li><button type="button" onclick="cambiarFondo('atardecer')">Atardecer Coral</button></li>
+          <li><button type="button" onclick="cambiarFondo('bosque')">Bosque Menta</button></li>
+          <li><button type="button" onclick="cambiarFondo('cuadricula')">Cuadrícula Técnica</button></li>
+          <li><button type="button" onclick="cambiarFondo('bluelock')">Blue Lock</button></li>
+          <li><button type="button" onclick="cambiarFondo('hellokitty')">Hello Kitty</button></li>
+          <li><button type="button" onclick="cambiarFondo('jujutsu')">Jujutsu Kaisen</button></li>
+          <li><button type="button" onclick="cambiarFondo('boticaria')">Los diarios de la boticaria</button></li>
+          <li><button type="button" onclick="cambiarFondo('mitsuriobani')">Mitsuri and Obanai</button></li>
+          <li><button type="button" onclick="cambiarFondo('pompompurin')">Pompompurin</button></li>
+          <li><button type="button" onclick="cambiarFondo('spyxfamily')">Spy x Family</button></li>
+        </ul>
+      </div>
+
+      <!-- Botón para activar o silenciar sonidos -->
+      <button type="button" id="btnSonido" class="btn-sec btn-sonido" onclick="toggleSonido()">🔊 Sonido</button>
+    </div>
+
+    <!-- Nombre de la materia -->
+    <div class="input-group">
+      <label for="nombreMateria">Materia (opcional):</label>
+      <input type="text" id="nombreMateria" placeholder="Ej: Cálculo, Programación, Anatomía...">
+    </div>
+
+    <!-- Escala de notas, nota mínima y nota objetivo -->
+    <div class="config-grid config-grid-3">
+      <div class="input-group">
+        <label for="escalaMax">Escala máxima:</label>
+        <input type="text" id="escalaMax" value="5.0" inputmode="decimal" list="escalasSugeridas">
+        <datalist id="escalasSugeridas">
+          <option value="5.0">
+          <option value="10.0">
+          <option value="100">
+        </datalist>
+      </div>
+
+      <div class="input-group">
+        <label for="notaMinima">Mínima aprobar:</label>
+        <input type="text" id="notaMinima" value="3.0" inputmode="decimal">
+      </div>
+
+      <div class="input-group">
+        <label for="notaObjetivo">Meta / Beca:</label>
+        <input type="text" id="notaObjetivo" inputmode="decimal" placeholder="Ej: 4,0">
+      </div>
+    </div>
+
+    <!-- Contenedor dinámico de cortes -->
+    <div id="listaCortes"></div>
+
+    <button type="button" class="btn-agregar" onclick="agregarCorte()">+ Agregar corte</button>
+
+    <!-- Simulador rápido de % del último corte -->
+    <details class="simulador-box">
+      <summary>⚡ Simulación rápida (% del último corte)</summary>
+      <div class="simulador-contenido">
+        <p class="simulador-ayuda">
+          Prueba qué necesitarías si el último corte valiera otro porcentaje (reajusta automáticamente los cortes anteriores para sumar 100%).
+        </p>
+        <div class="simulador-fila">
+          <label for="simPorcUltimo">Nuevo % último corte:</label>
+          <input type="text" id="simPorcUltimo" inputmode="decimal" placeholder="Ej: 50">
+          <span>%</span>
+          <button type="button" class="btn-simular" onclick="simularUltimoCorte()">Simular</button>
+          <button type="button" class="btn-reset-sim" onclick="limpiarSimulacion()">Reset</button>
+        </div>
+        <div id="resultadoSimulacion" class="resultado-simulacion oculto"></div>
+      </div>
+    </details>
+
+    <div class="acciones-bar">
+      <button type="button" class="btn-primary" onclick="calcularNota()">Calcular Resultado</button>
+      <button type="button" class="btn-limpiar" onclick="limpiarCalculadora()">Limpiar</button>
+    </div>
+
+    <!-- Resultado, botón copiar, barra de progreso y escenarios -->
+    <div id="resultado" class="resultado oculto"></div>
+    <button type="button" id="btnCopiarResultado" class="btn-copiar oculto" onclick="copiarResultado()">📋 Copiar resultado</button>
+
+    <div id="panelProgreso" class="panel-progreso oculto">
+      <div class="progreso-header">
+        <span id="etiquetaProgreso">Progreso hacia la meta</span>
+        <strong id="porcentajeProgreso">0%</strong>
+      </div>
+      <div class="barra-fondo">
+        <div id="barraRelleno" class="barra-relleno"></div>
+      </div>
+      <div id="escenariosBox" class="escenarios-box oculto"></div>
+    </div>
+
+    <!-- Historial de cálculos -->
+    <section id="seccionHistorial" class="historial-box" aria-label="Historial de cálculos">
+      <div class="historial-header">
+        <h2>🕒 Historial <span class="historial-hint">(toca uno para cargar)</span></h2>
+        <button type="button" id="btnLimpiarHistorial" class="btn-limpiar-historial" onclick="limpiarTodoHistorial()">Limpiar historial</button>
+      </div>
+      <ul id="listaHistorial" class="lista-historial"></ul>
+      <p id="historialVacio" class="historial-vacio">Aún no has guardado ningún cálculo en el historial.</p>
+    </section>
+
+    <!-- Sección de ayuda / guía rápida -->
+    <section class="guia-rapida" aria-label="Guía rápida">
+      <h2>💡 Guía rápida: promedio ponderado</h2>
+      <p>
+        Cada corte vale un <strong>porcentaje</strong> del total (la suma de todos los cortes debe ser <strong>100%</strong>).
+        Tu aporte de cada corte es <code>Nota × (Porcentaje ÷ 100)</code>.
+      </p>
+      <p>
+        Si dejas vacío el último corte, te mostramos cuánto necesitas para aprobar, tu meta/beca si la defines y qué lograrías sacando la nota máxima posible en ese corte.
+      </p>
+    </section>
+  </main>
+
+  <!-- ESPACIO PARA ANUNCIO INFERIOR -->
+  <div class="ad-space">
+    📢 Espacio para Anuncio Inferior (300x250 o Responsivo)
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
